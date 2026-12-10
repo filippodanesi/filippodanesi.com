@@ -1,6 +1,5 @@
 import { lastModified } from '../content-dates'
-
-const siteUrl = 'https://www.filippodanesi.com'
+import { siteUrl } from '../site'
 
 // Full-text companion to /llms.txt: the whole site in one fetch, in the
 // third person, so an assistant can lift a self-contained fact without
@@ -59,13 +58,17 @@ app store optimisation, AI content pipelines, Python, SQL, FastAPI.
 
 ## Projects
 
-Open-source tools, each with a page on the site and a public GitHub repository.
+Tools he built. Public ones have a page on the site and a GitHub repository;
+private and internal ones are described here only.
 
 ### VisionDescribe
-Turns product images into multilingual product copy for e-commerce and
-store-locator platforms, using GPT-4 Vision. Built for large catalogues.
+Writes brand-compliant product descriptions, bullet points and marketplace
+copy with Claude for Inriver, Amazon (listings and A+ content), NEXT, About You
+and Partoo. Long descriptions come out in English plus 11 locales, live or
+through Anthropic's Batches API at half price, for catalogues of 1,000+
+products.
 Page: ${siteUrl}/projects/vision-describe
-Repository: https://github.com/filippodanesi/vision-describe
+Repository: https://github.com/triumph-lingerie/vision-describe
 
 ### SEOLinkr
 CLI and web app that inserts semantically relevant internal links into blog
@@ -76,14 +79,55 @@ Repository: https://github.com/filippodanesi/seolinkr
 
 ### NLU Analyzer
 Analyzes text with IBM Watson Natural Language Understanding, then suggests
-improvements with GPT and Claude.
+improvements with Claude.
 Page: ${siteUrl}/projects/nlu-analyzer
 Repository: https://github.com/filippodanesi/nlu-analyzer
 
 ### Web Scraper
-Extracts clean, formatted text from any URL. Useful for competitor analysis.
+Extracts clean, formatted text from any URL through the Firecrawl API. Used
+for competitor analysis. Archived and no longer maintained.
 Page: ${siteUrl}/projects/web-scraper
 Repository: https://github.com/filippodanesi/web-scraper
+
+### SEO Content Engine (internal, Triumph)
+Finds category pages losing Search Console clicks and drafts on-brand SEO text
+and articles for review. Internal tool, no public page or code.
+
+### LinkedIn Post Generator (private)
+Turns notes and links into LinkedIn posts in his voice with Claude, and drafts
+an image for each post. Private repository.
+
+## MCP servers
+
+Remote MCP servers he runs on Railway, so these data sources work in Claude on
+the web, desktop and mobile apps. Each one wraps an existing open-source
+server: he adds the hosting and access through a secret URL, keeps Google data
+read-only, and for Search Console adds a set of extra tools.
+
+### GSC MCP Cloud
+A hosting wrapper around mcp-gsc by Amin Foroutan (installed unmodified), with
+the write tools hidden and five technical checks added (redirect chains,
+robots.txt, TLS, DNS, PageSpeed Insights), plus notes and an index watch
+stored in SQLite.
+Page: ${siteUrl}/projects/gsc-mcp-cloud
+Repository: https://github.com/filippodanesi/gsc-mcp-cloud
+
+### GA4 MCP Cloud (private)
+Google Analytics 4 reports in Claude, read-only, through Google's official
+google-analytics-mcp server.
+
+### Google Ads MCP Cloud (private)
+Read-only Google Ads queries in GAQL, through Google's official google-ads-mcp
+server. Only the read-only tool groups are loaded.
+
+### Prophet MCP Cloud (private)
+Traffic forecasts with Prophet, built on prophet-mcp-server by Suganthan
+Mohanadasan. Takes CSV content as text, so a Search Console dates export can
+be pasted as it is.
+
+### YAZIO MCP Cloud (personal)
+A YAZIO food diary in Claude, through the community yazio-mcp-server.
+Repository: https://github.com/filippodanesi/yazio-mcp-cloud
 
 ## Education
 

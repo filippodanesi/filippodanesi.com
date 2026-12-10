@@ -1,37 +1,13 @@
-import type { Metadata } from 'next'
 import { BreadcrumbJsonLd, ContactPageJsonLd } from '../components/JsonLd'
+import { pageMetadata, siteUrl } from '../site'
 
-const siteUrl = 'https://www.filippodanesi.com'
-
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Contact: SEO and AI search consulting ~ Filippo Danesi',
-  },
-  description: 'Get in touch with Filippo Danesi about SEO and AI search consulting, speaking engagements, or general questions. Email, LinkedIn, and GitHub, all in one place.',
-  alternates: {
-    canonical: `${siteUrl}/contact`,
-  },
-  openGraph: {
-    title: 'Contact: SEO and AI search consulting ~ Filippo Danesi',
-    description: 'Get in touch with Filippo Danesi about SEO and AI search consulting, speaking engagements, or general questions. Email, LinkedIn, and GitHub, all in one place.',
-    url: `${siteUrl}/contact`,
-    type: 'website',
-    images: [
-      {
-        url: '/api/og?title=Contact',
-        width: 1200,
-        height: 630,
-        alt: 'Contact: SEO and AI search consulting ~ Filippo Danesi',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Contact: SEO and AI search consulting ~ Filippo Danesi',
-    description: 'Get in touch with Filippo Danesi about SEO and AI search consulting, speaking engagements, or general questions. Email, LinkedIn, and GitHub, all in one place.',
-    images: ['/api/og?title=Contact'],
-  },
-}
+export const metadata = pageMetadata({
+  path: '/contact',
+  title: 'Contact: SEO and AI search consulting ~ Filippo Danesi',
+  description:
+    'Get in touch with Filippo Danesi about SEO and AI search consulting, speaking engagements, or general questions, by email, LinkedIn or GitHub.',
+  ogImageTitle: 'Contact',
+})
 
 export default function ContactPage() {
   const breadcrumbItems = [

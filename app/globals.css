@@ -181,6 +181,8 @@ header {
 /* Clock */
 .clock {
     padding: 24px 0;
+    /* Reserve the line before the client renders the time: no layout shift */
+    min-height: calc(1.6em + 48px);
     font-size: 14px;
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
@@ -590,4 +592,105 @@ footer {
         gap: 4px;
     }
 
+}
+
+/* EntityMap */
+.entity {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 24px;
+}
+
+.entity-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.entity-alt,
+.entity-meta {
+    color: var(--text-muted);
+}
+
+.entity-meta {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.entity-relations {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.entity-predicate {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.entity-chunk {
+    margin: 12px 0 0;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.entity-chunk cite {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-style: normal;
+}
+
+.inline-links a,
+.section-content a,
+.entity a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: opacity 0.2s ease;
+}
+
+.inline-links a:hover,
+.section-content a:hover,
+.entity a:hover {
+    opacity: 0.7;
+}
+
+/* Project status */
+.project-status {
+    margin-left: 8px;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-muted);
+    vertical-align: middle;
+}
+
+.project-notice {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Projects page sections */
+.section-intro {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.project-item-static,
+.project-item-static:hover {
+    opacity: 1;
+    cursor: default;
 }

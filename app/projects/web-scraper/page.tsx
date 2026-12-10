@@ -1,38 +1,18 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbJsonLd, SoftwareSourceCodeJsonLd } from '../../components/JsonLd'
+import { pageMetadata, siteUrl } from '../../site'
 
-const siteUrl = 'https://www.filippodanesi.com'
+const repo = 'https://github.com/filippodanesi/web-scraper'
+const summary =
+  'Extracts clean, formatted text from any URL, stripped of navigation and boilerplate. Useful for competitor analysis and for feeding content into LLMs.'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Web Scraper: clean text from any URL ~ Filippo Danesi',
-  },
-  description: 'Extracts clean, formatted text from any URL, stripped of navigation and boilerplate. Useful for competitor analysis and for feeding content into LLMs.',
-  alternates: {
-    canonical: `${siteUrl}/projects/web-scraper`,
-  },
-  openGraph: {
-    title: 'Web Scraper: clean text from any URL ~ Filippo Danesi',
-    description: 'Extracts clean, formatted text from any URL, stripped of navigation and boilerplate. Useful for competitor analysis and for feeding content into LLMs.',
-    url: `${siteUrl}/projects/web-scraper`,
-    type: 'website',
-    images: [
-      {
-        url: '/api/og?title=Web%20Scraper',
-        width: 1200,
-        height: 630,
-        alt: 'Web Scraper: clean text from any URL ~ Filippo Danesi',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Web Scraper: clean text from any URL ~ Filippo Danesi',
-    description: 'Extracts clean, formatted text from any URL, stripped of navigation and boilerplate. Useful for competitor analysis and for feeding content into LLMs.',
-    images: ['/api/og?title=Web%20Scraper'],
-  },
-}
+export const metadata = pageMetadata({
+  path: '/projects/web-scraper',
+  title: 'Web Scraper: clean text from any URL ~ Filippo Danesi',
+  description:
+    'Extracts clean, formatted text from any URL through the Firecrawl API, without navigation or boilerplate. No longer maintained; the code is on GitHub.',
+  ogImageTitle: 'Web Scraper',
+})
 
 const breadcrumbItems = [
   { name: 'Home', url: siteUrl },
@@ -46,22 +26,24 @@ export default function WebScraper() {
       <BreadcrumbJsonLd items={breadcrumbItems} />
       <SoftwareSourceCodeJsonLd
         name="Web Scraper"
-        description="Pulls clean text from any URL. Useful for competitor analysis."
+        description="Pulls clean text from any URL. Useful for competitor analysis. Archived."
         slug="web-scraper"
-        codeRepository="https://github.com/filippodanesi/web-scraper"
+        codeRepository={repo}
         programmingLanguage={['TypeScript']}
+        archived
       />
 
       <header className="page-header">
         <Link href="/projects" className="breadcrumb">← Projects</Link>
         <h1 className="page-title">Web Scraper</h1>
-        <p className="page-description">Extracts clean, formatted text from any URL, stripped of navigation and boilerplate. Useful for competitor analysis and for feeding content into LLMs.</p>
+        <p className="page-description">{summary}</p>
+        <p className="project-notice">Archived. The repository is read-only on GitHub and the tool is no longer maintained.</p>
       </header>
 
       <section className="section">
         <h2 className="section-title">Overview</h2>
         <div className="section-content">
-          <p>Enter a URL, get the text back without ads, nav, or styling. I use it mainly for competitor content analysis.</p>
+          <p>Enter a URL, get the text back without ads, nav, or styling. It runs on the Firecrawl API. I used it mainly for competitor content analysis.</p>
         </div>
       </section>
 
@@ -91,7 +73,7 @@ export default function WebScraper() {
       <section className="section">
         <h2 className="section-title">Links</h2>
         <div className="project-links">
-          <a href="https://github.com/filippodanesi/web-scraper" target="_blank" rel="noopener" className="project-link">GitHub →</a>
+          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub →</a>
         </div>
       </section>
     </>

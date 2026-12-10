@@ -1,38 +1,17 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbJsonLd, SoftwareSourceCodeJsonLd } from '../../components/JsonLd'
+import { pageMetadata, siteUrl } from '../../site'
 
-const siteUrl = 'https://www.filippodanesi.com'
+const repo = 'https://github.com/filippodanesi/nlu-analyzer'
+const summary =
+  'Analyzes text with IBM Watson Natural Language Understanding, then suggests concrete improvements with Claude. Built for content and SEO work.'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'NLU Analyzer: text analysis with Watson NLU ~ Filippo Danesi',
-  },
-  description: 'Analyzes text with IBM Watson Natural Language Understanding, then suggests concrete improvements with GPT and Claude. Built for content and SEO work.',
-  alternates: {
-    canonical: `${siteUrl}/projects/nlu-analyzer`,
-  },
-  openGraph: {
-    title: 'NLU Analyzer: text analysis with Watson NLU ~ Filippo Danesi',
-    description: 'Analyzes text with IBM Watson Natural Language Understanding, then suggests concrete improvements with GPT and Claude. Built for content and SEO work.',
-    url: `${siteUrl}/projects/nlu-analyzer`,
-    type: 'website',
-    images: [
-      {
-        url: '/api/og?title=NLU%20Analyzer',
-        width: 1200,
-        height: 630,
-        alt: 'NLU Analyzer: text analysis with Watson NLU ~ Filippo Danesi',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'NLU Analyzer: text analysis with Watson NLU ~ Filippo Danesi',
-    description: 'Analyzes text with IBM Watson Natural Language Understanding, then suggests concrete improvements with GPT and Claude. Built for content and SEO work.',
-    images: ['/api/og?title=NLU%20Analyzer'],
-  },
-}
+export const metadata = pageMetadata({
+  path: '/projects/nlu-analyzer',
+  title: 'NLU Analyzer: text analysis with Watson NLU ~ Filippo Danesi',
+  description: summary,
+  ogImageTitle: 'NLU Analyzer',
+})
 
 const breadcrumbItems = [
   { name: 'Home', url: siteUrl },
@@ -46,22 +25,22 @@ export default function NLUAnalyzer() {
       <BreadcrumbJsonLd items={breadcrumbItems} />
       <SoftwareSourceCodeJsonLd
         name="NLU Analyzer"
-        description="Analyzes text with IBM Watson NLU, then suggests improvements with GPT/Claude."
+        description="Analyzes text with IBM Watson NLU, then suggests improvements with Claude."
         slug="nlu-analyzer"
-        codeRepository="https://github.com/filippodanesi/nlu-analyzer"
+        codeRepository={repo}
         programmingLanguage={['TypeScript']}
       />
 
       <header className="page-header">
         <Link href="/projects" className="breadcrumb">← Projects</Link>
         <h1 className="page-title">NLU Analyzer</h1>
-        <p className="page-description">Analyzes text with IBM Watson Natural Language Understanding, then suggests concrete improvements with GPT and Claude. Built for content and SEO work.</p>
+        <p className="page-description">{summary}</p>
       </header>
 
       <section className="section">
         <h2 className="section-title">Overview</h2>
         <div className="section-content">
-          <p>Paste any text, get a breakdown of keywords, entities, concepts, and categories from Watson NLU. Then use GPT or Claude to get rewrite suggestions based on the analysis.</p>
+          <p>Paste any text, get a breakdown of keywords, entities, concepts, and categories from Watson NLU. Then ask Claude for rewrite suggestions based on the analysis.</p>
         </div>
       </section>
 
@@ -71,10 +50,10 @@ export default function NLUAnalyzer() {
           <ul className="feature-list">
             <li>Text analysis with IBM Watson NLU</li>
             <li>Extract keywords, entities, concepts, and categories</li>
-            <li>AI-powered content optimization suggestions</li>
+            <li>Rewrite suggestions from Claude, based on the analysis</li>
             <li>Target keyword highlighting</li>
             <li>Export results in JSON or CSV</li>
-            <li>Dark mode support</li>
+            <li>Watson region, language and result limits you can set</li>
           </ul>
         </div>
       </section>
@@ -86,7 +65,6 @@ export default function NLUAnalyzer() {
           <span className="skill-tag">React</span>
           <span className="skill-tag">Vite</span>
           <span className="skill-tag">IBM Watson</span>
-          <span className="skill-tag">OpenAI</span>
           <span className="skill-tag">Anthropic</span>
         </div>
       </section>
@@ -94,7 +72,7 @@ export default function NLUAnalyzer() {
       <section className="section">
         <h2 className="section-title">Links</h2>
         <div className="project-links">
-          <a href="https://github.com/filippodanesi/nlu-analyzer" target="_blank" rel="noopener" className="project-link">GitHub →</a>
+          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub →</a>
         </div>
       </section>
     </>

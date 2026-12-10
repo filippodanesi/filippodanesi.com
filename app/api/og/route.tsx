@@ -2,7 +2,14 @@ import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
 
-export async function GET() {
+// Pages pass ?title=… (see pageMetadata in site.ts). With a title the card
+// shows that page's name; without one it is the plain name card.
+export async function GET(request: Request) {
+  const raw = new URL(request.url).searchParams.get('title')
+  const pageTitle = raw ? raw.trim().slice(0, 60) : ''
+  const heading = pageTitle || 'Filippo Danesi'
+  const subheading = pageTitle ? 'Filippo Danesi · SEO & AI Search Manager' : 'SEO & AI Search Manager'
+
   return new ImageResponse(
     (
       <div
@@ -52,7 +59,7 @@ export async function GET() {
               lineHeight: 1.1,
             }}
           >
-            Filippo Danesi
+            {heading}
           </h1>
           <p
             style={{
@@ -61,7 +68,7 @@ export async function GET() {
               margin: 0,
             }}
           >
-            SEO & AI Search Manager
+            {subheading}
           </p>
         </div>
 

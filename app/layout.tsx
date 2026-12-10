@@ -5,8 +5,11 @@ import { ThemeProvider } from './components/ThemeProvider'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import { PersonJsonLd, WebSiteJsonLd } from './components/JsonLd'
+import { siteUrl } from './site'
 
-const siteUrl = 'https://www.filippodanesi.com'
+// Applied before first paint, so dark-mode visitors don't see a flash of the
+// light theme while ThemeProvider hydrates. Mirrors ThemeProvider's logic.
+const themeInitScript = `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,35 +32,10 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  // No hreflang: the site is English-only, so a self-referencing en/x-default
-  // pair carries no information. Add languages back here (and per page) if a
-  // localised version ever ships.
-  alternates: {
-    canonical: siteUrl,
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteUrl,
-    siteName: 'Filippo Danesi',
-    title: 'Filippo Danesi ~ SEO & AI Search: GEO, AEO, LLM Visibility',
-    description: 'I run organic and AI search for Triumph across 15+ e-commerce sites in EMEA and APAC, and build the tools that make it scale. GEO, AEO, technical SEO.',
-    images: [
-      {
-        url: '/api/og',
-        width: 1200,
-        height: 630,
-        alt: 'Filippo Danesi ~ SEO & AI Search: GEO, AEO, LLM Visibility',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Filippo Danesi ~ SEO & AI Search: GEO, AEO, LLM Visibility',
-    description: 'I run organic and AI search for Triumph across 15+ e-commerce sites in EMEA and APAC, and build the tools that make it scale. GEO, AEO, technical SEO.',
-    images: ['/api/og'],
-    creator: '@filippodanesi',
-  },
+  // No hreflang: the site is English-only. Canonical, Open Graph and Twitter
+  // tags are set per page through pageMetadata() in site.ts, never here: a
+  // canonical in the root layout is inherited by every route that lacks one,
+  // which used to point the 404 page's canonical at the homepage.
   category: 'technology',
 }
 
@@ -69,8 +47,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+        {/* EntityMap discovery, required on every page by the v1.0 spec */}
+        <link rel="entitymap" type="application/json" href={`${siteUrl}/entitymap.json`} />
         <PersonJsonLd />
         <WebSiteJsonLd />
       </head>

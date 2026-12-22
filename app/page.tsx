@@ -1,12 +1,23 @@
 import Link from 'next/link'
 import Clock from './components/Clock'
+import { pageMetadata } from './site'
+import { tools } from './projects/projects'
 
+export const metadata = pageMetadata({
+  path: '/',
+  title: 'Filippo Danesi ~ SEO & AI Search: GEO, AEO, LLM Visibility',
+  description:
+    'I run organic and AI search for Triumph across 15+ e-commerce sites in EMEA and APAC, and build the tools that make it scale. GEO, AEO, technical SEO.',
+})
+
+// Verbalist first (external product), then the tools that have a page, then
+// the MCP servers as one entry. Archived and private projects only on /projects.
 const projects = [
   { name: 'Verbalist', url: 'https://www.verbalist.it', external: true },
-  { name: 'VisionDescribe', url: '/projects/vision-describe', external: false },
-  { name: 'SEOLinkr', url: '/projects/seolinkr', external: false },
-  { name: 'NLU Analyzer', url: '/projects/nlu-analyzer', external: false },
-  { name: 'Web Scraper', url: '/projects/web-scraper', external: false },
+  ...tools
+    .filter((p) => p.slug && !p.archived)
+    .map((p) => ({ name: p.name, url: `/projects/${p.slug}`, external: false })),
+  { name: 'MCP servers', url: '/projects#mcp-servers', external: false },
 ]
 
 export default function Home() {

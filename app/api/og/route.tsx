@@ -1,8 +1,19 @@
 import { ImageResponse } from 'next/og'
+import Asterisk from '../../components/Asterisk'
 
 export const runtime = 'edge'
 
+// ImageResponse can't read the next/font files (woff2), so it needs its own TTFs.
+const loadFonts = () =>
+  Promise.all([
+    fetch(new URL('./fonts/InstrumentSerif-Regular.ttf', import.meta.url)).then((res) => res.arrayBuffer()),
+    fetch(new URL('./fonts/InstrumentSerif-Italic.ttf', import.meta.url)).then((res) => res.arrayBuffer()),
+    fetch(new URL('./fonts/Geist-Regular.ttf', import.meta.url)).then((res) => res.arrayBuffer()),
+  ])
+
 export async function GET() {
+  const [serif, serifItalic, geist] = await loadFonts()
+
   return new ImageResponse(
     (
       <div
@@ -13,51 +24,55 @@ export async function GET() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           backgroundColor: '#fafafa',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-          padding: '80px',
+          color: '#686868',
+          fontFamily: 'Geist',
+          fontSize: 28,
+          padding: '64px 80px 56px',
         }}
       >
         <div
           style={{
             display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
+            justifyContent: 'space-between',
+            alignItems: 'center',
           }}
         >
-          <p
-            style={{
-              fontSize: 24,
-              color: '#a3a3a3',
-              margin: 0,
-              letterSpacing: '0.05em',
-            }}
-          >
-            filippodanesi.com
-          </p>
+          <Asterisk size={56} color="#27457a" />
+          <div style={{ display: 'flex', gap: '20px' }}>
+            <span>SEO</span>
+            <span>·</span>
+            <span>AI Search</span>
+            <span>·</span>
+            <span>Automation</span>
+          </div>
         </div>
 
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '24px',
+            gap: '20px',
           }}
         >
           <h1
             style={{
-              fontSize: 72,
-              fontWeight: 500,
+              display: 'flex',
+              gap: '36px',
+              fontFamily: 'Instrument Serif',
+              fontSize: 168,
+              fontWeight: 400,
               color: '#171717',
               margin: 0,
-              lineHeight: 1.1,
+              lineHeight: 1,
+              letterSpacing: '-0.02em',
             }}
           >
-            Filippo Danesi
+            <span>Filippo</span>
+            <span style={{ fontStyle: 'italic', color: '#27457a' }}>Danesi</span>
           </h1>
           <p
             style={{
-              fontSize: 32,
-              color: '#737373',
+              fontSize: 36,
               margin: 0,
             }}
           >
@@ -68,22 +83,22 @@ export async function GET() {
         <div
           style={{
             display: 'flex',
-            gap: '32px',
-            fontSize: 20,
-            color: '#a3a3a3',
+            borderTop: '2px solid #e5e5e5',
+            paddingTop: '28px',
           }}
         >
-          <span>SEO</span>
-          <span>·</span>
-          <span>AI Search</span>
-          <span>·</span>
-          <span>Automation</span>
+          filippodanesi.com
         </div>
       </div>
     ),
     {
       width: 1200,
       height: 630,
+      fonts: [
+        { name: 'Instrument Serif', data: serif, weight: 400, style: 'normal' },
+        { name: 'Instrument Serif', data: serifItalic, weight: 400, style: 'italic' },
+        { name: 'Geist', data: geist, weight: 400, style: 'normal' },
+      ],
     }
   )
 }

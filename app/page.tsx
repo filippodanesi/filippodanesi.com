@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <h1>I run organic and AI search for global e-commerce brands.</h1>
+        <h1>I run organic and <em>AI search</em> for global <span>e-commerce</span> brands.</h1>
         <p className="page-description">Right now for Triumph, across 15+ sites in EMEA and APAC. I make brands visible on Google and inside AI search engines, and build the tools that automate the parts of SEO that don't scale manually.</p>
       </section>
 

@@ -1,10 +1,23 @@
 import type { Metadata } from 'next'
+import { Geist, Instrument_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 import { ThemeProvider } from './components/ThemeProvider'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import { PersonJsonLd, WebSiteJsonLd } from './components/JsonLd'
+
+const geist = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist',
+})
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
+})
 
 const siteUrl = 'https://www.filippodanesi.com'
 
@@ -67,9 +80,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
         <PersonJsonLd />
         <WebSiteJsonLd />

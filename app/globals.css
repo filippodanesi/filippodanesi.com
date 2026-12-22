@@ -301,10 +301,9 @@ main > .contact-list {
 }
 
 .project-name {
-    font-family: var(--font-serif);
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 1.15;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
     transition: color 0.2s ease;
 }
 
@@ -314,7 +313,7 @@ main > .contact-list {
 
 .project-arrow {
     color: var(--accent);
-    font-size: 18px;
+    font-size: 16px;
     transition: transform 0.2s ease;
 }
 

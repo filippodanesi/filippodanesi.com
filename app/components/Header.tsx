@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
+import Asterisk from './Asterisk'
 
 export default function Header() {
   const pathname = usePathname()
@@ -28,7 +29,10 @@ export default function Header() {
   return (
     <header>
       <div className="header-content">
-        <Link href="/" className="logo">Filippo Danesi</Link>
+        <Link href="/" className="logo">
+          <Asterisk />
+          Filippo Danesi
+        </Link>
 
         {/* Desktop nav */}
         <nav className="nav-desktop">

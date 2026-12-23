@@ -5,7 +5,7 @@ import { tools } from './projects/projects'
 
 export const metadata = pageMetadata({
   path: '/',
-  title: 'Filippo Danesi ~ SEO & AI Search: GEO, AEO, LLM Visibility',
+  title: 'Filippo Danesi \\ SEO & AI Search: GEO, AEO, LLM Visibility',
   description:
     'I run organic and AI search for Triumph across 15+ e-commerce sites in EMEA and APAC, and build the tools that make it scale. GEO, AEO, technical SEO.',
 })
@@ -49,12 +49,12 @@ export default function Home() {
             project.external ? (
               <a key={project.name} href={project.url} className="project-item" target="_blank" rel="noopener">
                 <span className="project-name">{project.name}</span>
-                <span className="project-arrow">→</span>
+                <span className="project-arrow" aria-hidden="true">→</span>
               </a>
             ) : (
               <Link key={project.name} href={project.url} className="project-item">
                 <span className="project-name">{project.name}</span>
-                <span className="project-arrow">→</span>
+                <span className="project-arrow" aria-hidden="true">→</span>
               </Link>
             )
           ))}

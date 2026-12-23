@@ -3,7 +3,7 @@ import { pageMetadata, siteUrl } from '../site'
 
 export const metadata = pageMetadata({
   path: '/contact',
-  title: 'Contact: SEO and AI search consulting ~ Filippo Danesi',
+  title: 'Contact: SEO and AI search consulting \\ Filippo Danesi',
   description:
     'Get in touch with Filippo Danesi about SEO and AI search consulting, speaking engagements, or general questions, by email, LinkedIn or GitHub.',
   ogImageTitle: 'Contact',

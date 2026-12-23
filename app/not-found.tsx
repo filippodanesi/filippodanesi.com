@@ -4,7 +4,7 @@ import Link from 'next/link'
 // Explicit noindex (replacing the layout's index,follow, which otherwise sat
 // next to Next's own noindex as two conflicting robots tags) and no canonical.
 export const metadata: Metadata = {
-  title: { absolute: 'Page not found ~ Filippo Danesi' },
+  title: { absolute: 'Page not found \\ Filippo Danesi' },
   robots: { index: false, follow: true },
 }
 

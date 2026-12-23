@@ -8,7 +8,7 @@ const summary =
 
 export const metadata = pageMetadata({
   path: '/projects/web-scraper',
-  title: 'Web Scraper: clean text from any URL ~ Filippo Danesi',
+  title: 'Web Scraper: clean text from any URL \\ Filippo Danesi',
   description:
     'Extracts clean, formatted text from any URL through the Firecrawl API, without navigation or boilerplate. No longer maintained; the code is on GitHub.',
   ogImageTitle: 'Web Scraper',
@@ -34,7 +34,7 @@ export default function WebScraper() {
       />
 
       <header className="page-header">
-        <Link href="/projects" className="breadcrumb">← Projects</Link>
+        <Link href="/projects" className="breadcrumb"><span aria-hidden="true">←</span> Projects</Link>
         <h1 className="page-title">Web Scraper</h1>
         <p className="page-description">{summary}</p>
         <p className="project-notice">Archived. The repository is read-only on GitHub and the tool is no longer maintained.</p>
@@ -73,7 +73,7 @@ export default function WebScraper() {
       <section className="section">
         <h2 className="section-title">Links</h2>
         <div className="project-links">
-          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub →</a>
+          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </>

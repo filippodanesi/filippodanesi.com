@@ -4,7 +4,7 @@ import { pageMetadata, siteUrl } from '../site'
 
 export const metadata = pageMetadata({
   path: '/about',
-  title: 'About Filippo Danesi ~ SEO & AI Search Manager',
+  title: 'About Filippo Danesi \\ SEO & AI Search Manager',
   description:
     'SEO & AI Search Manager at Triumph International. 15+ sites across EMEA and APAC, an in-house LLM visibility tracker, and the tools behind both.',
   ogImageTitle: 'About',
@@ -124,7 +124,7 @@ export default function About() {
           <p>I also build the tools I need. If a process is too slow or too manual, I write the code to automate it. That has cut content production costs significantly.</p>
         </div>
         <a href="/Filippo_Danesi_CV.pdf" target="_blank" className="cv-button">
-          <Download size={16} />
+          <Download size={16} aria-hidden="true" />
           Download CV
         </a>
       </section>

@@ -2,7 +2,7 @@ import { pageMetadata } from '../site'
 
 export const metadata = pageMetadata({
   path: '/privacy',
-  title: 'Privacy policy: analytics and data ~ Filippo Danesi',
+  title: 'Privacy policy: analytics and data \\ Filippo Danesi',
   description:
     'How filippodanesi.com handles analytics. Vercel Analytics collects anonymous traffic data only: no cookies, no personal data, nothing that identifies a visitor.',
   ogImageTitle: 'Privacy',

@@ -27,8 +27,8 @@ const themeInitScript = `try{var t=localStorage.getItem('theme');if(t!=='light'&
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Filippo Danesi ~ SEO & AI Search: GEO, AEO, LLM Visibility',
-    template: '%s ~ Filippo Danesi',
+    default: 'Filippo Danesi \\ SEO & AI Search: GEO, AEO, LLM Visibility',
+    template: '%s \\ Filippo Danesi',
   },
   description: 'I run organic and AI search for Triumph across 15+ e-commerce sites in EMEA and APAC, and build the tools that make it scale. GEO, AEO, technical SEO.',
   authors: [{ name: 'Filippo Danesi', url: siteUrl }],
@@ -70,10 +70,11 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider>
+          <a href="#main" className="skip-link">Skip to content</a>
           <div className="container">
             <Header />
-            <main>{children}</main>
-            <Footer />
+            <main id="main" tabIndex={-1}>{children}</main>
+            <Footer buildYear={new Date().getFullYear()} />
           </div>
         </ThemeProvider>
         <Analytics />

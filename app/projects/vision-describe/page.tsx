@@ -8,7 +8,7 @@ const summary =
 
 export const metadata = pageMetadata({
   path: '/projects/vision-describe',
-  title: 'VisionDescribe: AI product copy for e-commerce ~ Filippo Danesi',
+  title: 'VisionDescribe: AI product copy for e-commerce \\ Filippo Danesi',
   description:
     'Writes product descriptions, bullet points and marketplace copy with Claude for Inriver, Amazon, NEXT, About You and Partoo, in 50+ languages.',
   ogImageTitle: 'VisionDescribe',
@@ -34,7 +34,7 @@ export default function VisionDescribe() {
       />
 
       <header className="page-header">
-        <Link href="/projects" className="breadcrumb">← Projects</Link>
+        <Link href="/projects" className="breadcrumb"><span aria-hidden="true">←</span> Projects</Link>
         <h1 className="page-title">VisionDescribe</h1>
         <p className="page-description">{summary}</p>
       </header>
@@ -77,7 +77,7 @@ export default function VisionDescribe() {
       <section className="section">
         <h2 className="section-title">Links</h2>
         <div className="project-links">
-          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub →</a>
+          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </>

@@ -46,14 +46,14 @@ export type Entity = {
 
 // Titles as the pages serve them, so pageTitle matches what a crawler sees.
 const pages = {
-  home: { path: '/', title: 'Filippo Danesi ~ SEO & AI Search: GEO, AEO, LLM Visibility' },
-  about: { path: '/about', title: 'About Filippo Danesi ~ SEO & AI Search Manager' },
-  projects: { path: '/projects', title: 'Projects: SEO tools and MCP servers ~ Filippo Danesi' },
-  visionDescribe: { path: '/projects/vision-describe', title: 'VisionDescribe: AI product copy for e-commerce ~ Filippo Danesi' },
-  seolinkr: { path: '/projects/seolinkr', title: 'SEOLinkr: automated internal linking ~ Filippo Danesi' },
-  nluAnalyzer: { path: '/projects/nlu-analyzer', title: 'NLU Analyzer: text analysis with Watson NLU ~ Filippo Danesi' },
-  webScraper: { path: '/projects/web-scraper', title: 'Web Scraper: clean text from any URL ~ Filippo Danesi' },
-  gscMcpCloud: { path: '/projects/gsc-mcp-cloud', title: 'GSC MCP Cloud: Search Console in Claude ~ Filippo Danesi' },
+  home: { path: '/', title: 'Filippo Danesi \\ SEO & AI Search: GEO, AEO, LLM Visibility' },
+  about: { path: '/about', title: 'About Filippo Danesi \\ SEO & AI Search Manager' },
+  projects: { path: '/projects', title: 'Projects: SEO tools and MCP servers \\ Filippo Danesi' },
+  visionDescribe: { path: '/projects/vision-describe', title: 'VisionDescribe: AI product copy for e-commerce \\ Filippo Danesi' },
+  seolinkr: { path: '/projects/seolinkr', title: 'SEOLinkr: automated internal linking \\ Filippo Danesi' },
+  nluAnalyzer: { path: '/projects/nlu-analyzer', title: 'NLU Analyzer: text analysis with Watson NLU \\ Filippo Danesi' },
+  webScraper: { path: '/projects/web-scraper', title: 'Web Scraper: clean text from any URL \\ Filippo Danesi' },
+  gscMcpCloud: { path: '/projects/gsc-mcp-cloud', title: 'GSC MCP Cloud: Search Console in Claude \\ Filippo Danesi' },
   llmsFull: { path: '/llms-full.txt', title: 'Filippo Danesi — full profile' },
 } as const
 

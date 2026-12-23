@@ -5,6 +5,7 @@
 }
 
 :root {
+    color-scheme: light;
     --bg: #fafafa;
     --text: #171717;
     --text-muted: #686868;
@@ -17,6 +18,7 @@
 }
 
 [data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0a0a0a;
     --text: #fafafa;
     --text-muted: #a3a3a3;
@@ -33,6 +35,34 @@ body {
     line-height: 1.6;
     transition: background-color 0.3s ease, color 0.3s ease;
     min-height: 100vh;
+    min-height: 100dvh;
+    overflow-wrap: break-word;
+}
+
+a,
+button {
+    touch-action: manipulation;
+}
+
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: var(--bg);
+    background-color: var(--accent);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* Focus target of the skip link, not a control */
+main:focus {
+    outline: none;
 }
 
 :focus-visible {
@@ -130,6 +160,8 @@ header {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .nav-mobile-overlay.open {
@@ -142,7 +174,7 @@ header {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100%;
+    min-height: 100%;
     gap: 8px;
 }
 
@@ -386,6 +418,7 @@ footer {
     letter-spacing: -0.02em;
     margin-bottom: 0;
     color: var(--text);
+    text-wrap: balance;
 }
 
 .page-header .page-title {
@@ -396,6 +429,7 @@ footer {
     font-size: 16px;
     color: var(--text-muted);
     line-height: 1.6;
+    text-wrap: pretty;
 }
 
 /* Breadcrumb */
@@ -467,7 +501,7 @@ footer {
     padding: 8px 16px;
     border: 1px solid var(--border);
     margin-top: 16px;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .cv-button:hover {
@@ -616,6 +650,43 @@ a.contact-value:hover {
 
     .nav-mobile-overlay {
         display: block;
+    }
+}
+
+/* Touch: 44px targets. Negative margins cancel the padding, so nothing moves. */
+@media (max-width: 640px), (pointer: coarse) {
+    .menu-toggle {
+        padding: 13px;
+        margin: -13px;
+    }
+
+    .theme-toggle {
+        padding: 14px;
+        margin: -10px;
+    }
+
+    .logo,
+    .breadcrumb,
+    .project-link {
+        padding-block: 12px;
+        margin-block: -12px;
+    }
+
+    .breadcrumb {
+        margin-bottom: 4px;
+    }
+
+    .footer-link,
+    a.contact-value {
+        padding-block: 14px;
+    }
+
+    .nav-mobile-content a {
+        padding: 12px 24px;
+    }
+
+    .cv-button {
+        min-height: 44px;
     }
 }
 

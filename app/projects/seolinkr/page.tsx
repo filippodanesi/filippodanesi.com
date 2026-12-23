@@ -4,7 +4,7 @@ import { pageMetadata, siteUrl } from '../../site'
 
 export const metadata = pageMetadata({
   path: '/projects/seolinkr',
-  title: 'SEOLinkr: automated internal linking ~ Filippo Danesi',
+  title: 'SEOLinkr: automated internal linking \\ Filippo Danesi',
   description:
     'A CLI and web app that inserts semantically relevant internal links into blog articles, using embeddings, Google Search Console data, and the Claude API.',
   ogImageTitle: 'SEOLinkr',
@@ -30,7 +30,7 @@ export default function SEOLinkr() {
       />
 
       <header className="page-header">
-        <Link href="/projects" className="breadcrumb">← Projects</Link>
+        <Link href="/projects" className="breadcrumb"><span aria-hidden="true">←</span> Projects</Link>
         <h1 className="page-title">SEOLinkr</h1>
         <p className="page-description">CLI + web app for automated internal link insertion into blog articles.</p>
       </header>
@@ -72,7 +72,7 @@ export default function SEOLinkr() {
       <section className="section">
         <h2 className="section-title">Links</h2>
         <div className="project-links">
-          <a href="https://github.com/filippodanesi/seolinkr" target="_blank" rel="noopener" className="project-link">GitHub →</a>
+          <a href="https://github.com/filippodanesi/seolinkr" target="_blank" rel="noopener" className="project-link">GitHub <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </>

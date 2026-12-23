@@ -8,7 +8,7 @@ const summary =
 
 export const metadata = pageMetadata({
   path: '/projects/nlu-analyzer',
-  title: 'NLU Analyzer: text analysis with Watson NLU ~ Filippo Danesi',
+  title: 'NLU Analyzer: text analysis with Watson NLU \\ Filippo Danesi',
   description: summary,
   ogImageTitle: 'NLU Analyzer',
 })
@@ -32,7 +32,7 @@ export default function NLUAnalyzer() {
       />
 
       <header className="page-header">
-        <Link href="/projects" className="breadcrumb">← Projects</Link>
+        <Link href="/projects" className="breadcrumb"><span aria-hidden="true">←</span> Projects</Link>
         <h1 className="page-title">NLU Analyzer</h1>
         <p className="page-description">{summary}</p>
       </header>
@@ -72,7 +72,7 @@ export default function NLUAnalyzer() {
       <section className="section">
         <h2 className="section-title">Links</h2>
         <div className="project-links">
-          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub →</a>
+          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </>

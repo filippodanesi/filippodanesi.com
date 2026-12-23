@@ -9,7 +9,7 @@ const summary =
 
 export const metadata = pageMetadata({
   path: '/projects/gsc-mcp-cloud',
-  title: 'GSC MCP Cloud: Search Console in Claude ~ Filippo Danesi',
+  title: 'GSC MCP Cloud: Search Console in Claude \\ Filippo Danesi',
   description:
     'A hosted Search Console MCP server for Claude on web, desktop and mobile. Built on mcp-gsc, with technical checks, notes and an index watch added.',
   ogImageTitle: 'GSC MCP Cloud',
@@ -35,7 +35,7 @@ export default function GscMcpCloud() {
       />
 
       <header className="page-header">
-        <Link href="/projects" className="breadcrumb">← Projects</Link>
+        <Link href="/projects" className="breadcrumb"><span aria-hidden="true">←</span> Projects</Link>
         <h1 className="page-title">GSC MCP Cloud</h1>
         <p className="page-description">{summary}</p>
       </header>
@@ -77,8 +77,8 @@ export default function GscMcpCloud() {
       <section className="section">
         <h2 className="section-title">Links</h2>
         <div className="project-links">
-          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub →</a>
-          <a href={upstream} target="_blank" rel="noopener" className="project-link">mcp-gsc (upstream) →</a>
+          <a href={repo} target="_blank" rel="noopener" className="project-link">GitHub <span aria-hidden="true">→</span></a>
+          <a href={upstream} target="_blank" rel="noopener" className="project-link">mcp-gsc (upstream) <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </>

@@ -11,7 +11,7 @@ import { pageMetadata, siteUrl } from '../site'
 const pageUrl = `${siteUrl}/entitymap.html`
 const base = pageMetadata({
   path: '/entitymap.html',
-  title: 'EntityMap ~ Filippo Danesi',
+  title: 'EntityMap \\ Filippo Danesi',
   description:
     'Structured index of the entities on filippodanesi.com (people, organisations, tools and concepts) with their relations and source passages. EntityMap v1.0.',
   ogImageTitle: 'EntityMap',

@@ -20,8 +20,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true)
-    const savedTheme = localStorage.getItem('theme') as Theme
-    if (savedTheme) {
+    const savedTheme = localStorage.getItem('theme')
+    if (savedTheme === 'light' || savedTheme === 'dark') {
       setTheme(savedTheme)
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
       setTheme('dark')
@@ -31,7 +31,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (mounted) {
       document.documentElement.setAttribute('data-theme', theme)
-      localStorage.setItem('theme', theme)
+      // Browser bar follows the chosen theme, not only the system one
+      document
+        .querySelectorAll('meta[name="theme-color"]')
+        .forEach((meta) => meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#fafafa'))
     }
   }, [theme, mounted])
 
@@ -47,11 +50,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark')
-  }
-
-  if (!mounted) {
-    return <>{children}</>
+    const next = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    // Saved only on an explicit choice, so everyone else keeps following the system
+    localStorage.setItem('theme', next)
   }
 
   return (

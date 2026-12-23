@@ -5,7 +5,7 @@ import { mcpServers, projects, projectUrl, tools, type Project } from './project
 
 export const metadata = pageMetadata({
   path: '/projects',
-  title: 'Projects: SEO tools and MCP servers ~ Filippo Danesi',
+  title: 'Projects: SEO tools and MCP servers \\ Filippo Danesi',
   description:
     "Tools I built to automate the parts of SEO that don't scale by hand, and the MCP servers I run on Railway to use Search Console, GA4 and Google Ads in Claude.",
   ogImageTitle: 'Projects',
@@ -34,7 +34,7 @@ function ProjectRow({ project }: { project: Project }) {
     return (
       <Link href={`/projects/${project.slug}`} className="project-item">
         {body}
-        <span className="project-arrow">→</span>
+        <span className="project-arrow" aria-hidden="true">→</span>
       </Link>
     )
   }
@@ -42,7 +42,7 @@ function ProjectRow({ project }: { project: Project }) {
     return (
       <a href={project.href} target="_blank" rel="noopener" className="project-item">
         {body}
-        <span className="project-arrow">↗</span>
+        <span className="project-arrow" aria-hidden="true">↗</span>
       </a>
     )
   }

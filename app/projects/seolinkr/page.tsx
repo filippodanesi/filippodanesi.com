@@ -1,38 +1,14 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbJsonLd, SoftwareSourceCodeJsonLd } from '../../components/JsonLd'
+import { pageMetadata, siteUrl } from '../../site'
 
-const siteUrl = 'https://www.filippodanesi.com'
-
-export const metadata: Metadata = {
-  title: {
-    absolute: 'SEOLinkr: automated internal linking ~ Filippo Danesi',
-  },
-  description: 'A CLI and web app that inserts semantically relevant internal links into blog articles, using embeddings, Google Search Console data, and the Claude API.',
-  alternates: {
-    canonical: `${siteUrl}/projects/seolinkr`,
-  },
-  openGraph: {
-    title: 'SEOLinkr: automated internal linking ~ Filippo Danesi',
-    description: 'A CLI and web app that inserts semantically relevant internal links into blog articles, using embeddings, Google Search Console data, and the Claude API.',
-    url: `${siteUrl}/projects/seolinkr`,
-    type: 'website',
-    images: [
-      {
-        url: '/api/og?title=SEOLinkr',
-        width: 1200,
-        height: 630,
-        alt: 'SEOLinkr: automated internal linking ~ Filippo Danesi',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'SEOLinkr: automated internal linking ~ Filippo Danesi',
-    description: 'A CLI and web app that inserts semantically relevant internal links into blog articles, using embeddings, Google Search Console data, and the Claude API.',
-    images: ['/api/og?title=SEOLinkr'],
-  },
-}
+export const metadata = pageMetadata({
+  path: '/projects/seolinkr',
+  title: 'SEOLinkr: automated internal linking ~ Filippo Danesi',
+  description:
+    'A CLI and web app that inserts semantically relevant internal links into blog articles, using embeddings, Google Search Console data, and the Claude API.',
+  ogImageTitle: 'SEOLinkr',
+})
 
 const breadcrumbItems = [
   { name: 'Home', url: siteUrl },
@@ -50,6 +26,7 @@ export default function SEOLinkr() {
         slug="seolinkr"
         codeRepository="https://github.com/filippodanesi/seolinkr"
         programmingLanguage={['Python', 'TypeScript']}
+        license="https://creativecommons.org/licenses/by-nc-sa/4.0/"
       />
 
       <header className="page-header">

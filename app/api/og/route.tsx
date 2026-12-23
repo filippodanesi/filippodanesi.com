@@ -16,10 +16,12 @@ const cards = new Map([
   ['Projects', 'Tools I built to *automate* parts of my SEO workflow.'],
   ['Contact', 'Available for consulting, *speaking,* or general questions.'],
   ['Privacy', 'No cookies are used and no *personal data* is collected.'],
-  ['VisionDescribe', 'AI-powered *product copy* generator for e-commerce and store locator platforms.'],
+  ['VisionDescribe', '*Product copy* for e-commerce and marketplaces, written with Claude.'],
   ['SEOLinkr', 'CLI + web app for automated *internal link* insertion into blog articles.'],
   ['NLU Analyzer', '*Analyzes text* with IBM Watson NLU, then suggests improvements.'],
-  ['Web Scraper', 'Pulls *clean text* from any URL.'],
+  ['Web Scraper', 'Pulled *clean text* from any URL.'],
+  ['GSC MCP Cloud', '*Google Search Console* in Claude, through a remote MCP server.'],
+  ['EntityMap', 'The *entities* behind this site, in one map.'],
 ])
 
 function getCard(title: string | null) {

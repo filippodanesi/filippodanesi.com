@@ -1,6 +1,5 @@
 import { lastModified } from '../content-dates'
-
-const siteUrl = 'https://www.filippodanesi.com'
+import { siteUrl } from '../site'
 
 // Stable @id anchors so every page references the same two nodes
 // instead of repeating disconnected copies of them.
@@ -56,8 +55,22 @@ export function PersonJsonLd() {
     worksFor: {
       '@type': 'Organization',
       name: 'Triumph International',
-      url: 'https://en.wikipedia.org/wiki/Triumph_International',
-      sameAs: 'https://www.wikidata.org/wiki/Q671216',
+      // url is the company's own site; Wikipedia and Wikidata go in sameAs.
+      url: 'https://www.triumph.com',
+      sameAs: [
+        'https://en.wikipedia.org/wiki/Triumph_International',
+        'https://www.wikidata.org/wiki/Q671216',
+      ],
+    },
+    memberOf: {
+      '@type': 'ProgramMembership',
+      programName: 'Semrush Ambassador',
+      hostingOrganization: {
+        '@type': 'Organization',
+        name: 'Semrush',
+        url: 'https://www.semrush.com',
+        sameAs: 'https://en.wikipedia.org/wiki/Semrush',
+      },
     },
     alumniOf: [
       {
@@ -89,19 +102,21 @@ export function PersonJsonLd() {
       { '@type': 'Language', name: 'German', alternateName: 'de' },
       { '@type': 'Language', name: 'French', alternateName: 'fr' },
     ],
+    // Topics with a Wikipedia article are linked to it, so the topic resolves
+    // to an unambiguous entity instead of a bare string.
     knowsAbout: [
-      'SEO',
-      'Content Marketing',
+      { '@type': 'Thing', name: 'Search engine optimization', sameAs: 'https://en.wikipedia.org/wiki/Search_engine_optimization' },
+      { '@type': 'Thing', name: 'Generative engine optimization', sameAs: 'https://en.wikipedia.org/wiki/Generative_engine_optimization' },
+      'Answer Engine Optimization',
       'Technical SEO',
       'International SEO',
-      'AI',
-      'LLM',
-      'NLP',
+      { '@type': 'Thing', name: 'App store optimization', sameAs: 'https://en.wikipedia.org/wiki/App_store_optimization' },
+      { '@type': 'Thing', name: 'Large language model', sameAs: 'https://en.wikipedia.org/wiki/Large_language_model' },
+      { '@type': 'Thing', name: 'Natural language processing', sameAs: 'https://en.wikipedia.org/wiki/Natural_language_processing' },
+      { '@type': 'Thing', name: 'Model Context Protocol', sameAs: 'https://en.wikipedia.org/wiki/Model_Context_Protocol' },
       'NLU',
-      'Generative Engine Optimization',
-      'Answer Engine Optimization',
-      'App Store Optimization',
       'Structured Data',
+      'Content Marketing',
       'Python',
     ],
     address: {
@@ -183,7 +198,9 @@ export function ContactPageJsonLd() {
 export function ProjectsCollectionJsonLd({
   projects,
 }: {
-  projects: { name: string; description: string; slug: string }[]
+  // url: a page on this site ("/projects/…") or an external link; omitted for
+  // private projects, which are listed by name and description only.
+  projects: { name: string; description: string; url?: string }[]
 }) {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -201,7 +218,9 @@ export function ProjectsCollectionJsonLd({
       itemListElement: projects.map((project, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        url: `${siteUrl}/projects/${project.slug}`,
+        ...(project.url && {
+          url: project.url.startsWith('/') ? `${siteUrl}${project.url}` : project.url,
+        }),
         name: project.name,
         description: project.description,
       })),
@@ -217,12 +236,20 @@ export function SoftwareSourceCodeJsonLd({
   slug,
   codeRepository,
   programmingLanguage,
+  license,
+  basedOn,
+  archived,
 }: {
   name: string
   description: string
   slug: string
   codeRepository: string
   programmingLanguage: string[]
+  // License URL, only when the repository states one.
+  license?: string
+  // Upstream project this one wraps or derives from.
+  basedOn?: string
+  archived?: boolean
 }) {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -238,6 +265,9 @@ export function SoftwareSourceCodeJsonLd({
     isPartOf: { '@id': WEBSITE_ID },
     dateModified: lastModified(`/projects/${slug}`),
     inLanguage: 'en',
+    ...(license && { license }),
+    ...(basedOn && { isBasedOn: basedOn }),
+    ...(archived && { creativeWorkStatus: 'Archived' }),
   }
 
   return <JsonLdScript data={jsonLd} />

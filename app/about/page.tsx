@@ -1,39 +1,15 @@
-import type { Metadata } from 'next'
 import { Download } from 'lucide-react'
 import { BreadcrumbJsonLd, ProfilePageJsonLd } from '../components/JsonLd'
+import { pageMetadata, siteUrl } from '../site'
 
-const siteUrl = 'https://www.filippodanesi.com'
-const description = 'SEO & AI Search Manager at Triumph International. 15+ sites across EMEA and APAC, an in-house LLM visibility tracker, and the tools behind both.'
-
-export const metadata: Metadata = {
-  title: {
-    absolute: 'About Filippo Danesi ~ SEO & AI Search Manager',
-  },
-  description,
-  alternates: {
-    canonical: `${siteUrl}/about`,
-  },
-  openGraph: {
-    title: 'About Filippo Danesi ~ SEO & AI Search Manager',
-    description,
-    url: `${siteUrl}/about`,
-    type: 'profile',
-    images: [
-      {
-        url: '/api/og?title=About',
-        width: 1200,
-        height: 630,
-        alt: 'About Filippo Danesi ~ SEO & AI Search Manager',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About Filippo Danesi ~ SEO & AI Search Manager',
-    description,
-    images: ['/api/og?title=About'],
-  },
-}
+export const metadata = pageMetadata({
+  path: '/about',
+  title: 'About Filippo Danesi ~ SEO & AI Search Manager',
+  description:
+    'SEO & AI Search Manager at Triumph International. 15+ sites across EMEA and APAC, an in-house LLM visibility tracker, and the tools behind both.',
+  ogImageTitle: 'About',
+  type: 'profile',
+})
 
 const breadcrumbItems = [
   { name: 'Home', url: siteUrl },
@@ -49,7 +25,7 @@ const experiences = [
     description: 'I run organic and AI search for Triumph across 15+ sites in EMEA and APAC. I built the tracker that tells us whether ChatGPT, Perplexity, Gemini and Claude mention us at all, and who they cite instead. ASO for the app is mine too, from pre-launch to publication on both stores. So is the pipeline that writes product copy for 10,000+ SKUs.',
   },
   {
-    role: 'Product Owner — Verbalist',
+    role: 'Product Owner, Verbalist',
     company: 'NUR Digital Marketing Agency',
     location: 'Mantua, Italy',
     date: 'May 2025 — Present',
@@ -144,7 +120,7 @@ export default function About() {
       <section className="section">
         <h2 className="section-title">Bio</h2>
         <div className="section-content">
-          <p>I do SEO for enterprise e-commerce across EMEA and APAC (15+ domains). Most of my work lately is about making brands visible not just on Google, but inside AI search systems like ChatGPT, Perplexity, and AI Overviews, and measuring whether any of it actually lands.</p>
+          <p>I do SEO for enterprise e-commerce across EMEA and APAC (15+ domains). Google is still part of the job, but lately most of my work is about making brands visible inside AI search systems like ChatGPT, Perplexity, and AI Overviews, and measuring whether any of it actually lands.</p>
           <p>I also build the tools I need. If a process is too slow or too manual, I write the code to automate it. That has cut content production costs significantly.</p>
         </div>
         <a href="/Filippo_Danesi_CV.pdf" target="_blank" className="cv-button">

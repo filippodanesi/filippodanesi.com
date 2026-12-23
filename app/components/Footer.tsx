@@ -18,6 +18,10 @@ export default function Footer() {
           <Link href="/privacy" className="footer-link">
             Privacy
           </Link>
+          {' · '}
+          <a href="/entitymap.html" className="footer-link">
+            EntityMap
+          </a>
         </span>
         <button className="theme-toggle nav-icon" onClick={toggleTheme} aria-label="Toggle theme">
               {theme === 'dark' ? (
